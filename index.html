@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyRaTech | Intelligence Beyond Limits</title>
+    <meta name="description" content="NyRaTech engineers AI, Web, and Quantum systems for the next era of innovation. We build world-changing technology for a global audience.">
+    <meta name="keywords" content="AI, GPT, Quantum Computing, Full-Stack Development, Automation, NyRaTech, Bava, Innovation, Technology">
+    <meta name="author" content="NyRaTech">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: Nunito and Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://i.ibb.co/bwJ8CQQ5/Whats-App-Image-2025-07-13-at-11-35-18-AM.jpg" type="image/jpeg">
+
+    <!-- AOS (Animate on Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Styles & Tailwind Config -->
+    <style>
+        /* Set the base font for the entire site to Quicksand */
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        /* Define a utility class for the Nunito heading font */
+        .font-nunito {
+            font-family: 'Nunito', sans-serif;
+        }
+        /* Hide scrollbar for the horizontal projects section */
+        .horizontal-scroll {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        /* Styles for the animated hero background canvas */
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0;
+        }
+        .hero-bg canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        /* Keyframes for the infinite scrolling tech logos */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-scroll {
+            animation: scroll 40s linear infinite;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #3b82f6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #f9a8d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient {
+            background: linear-gradient(to right, #3b82f6, #ec4899);
+        }
+        .dark .bg-gradient {
+            background: linear-gradient(to right, #60a5fa, #f9a8d4);
+        }
+        .border-gradient {
+            border-color: #3b82f6;
+        }
+        .dark .border-gradient {
+            border-color: #60a5fa;
+        }
+        .hover-bg-gradient:hover {
+            background: linear-gradient(to right, #3b82f6, #ec4899);
+        }
+        .dark .hover-bg-gradient:hover {
+            background: linear-gradient(to right, #60a5fa, #f9a8d4);
+        }
+    </style>
+    <script>
+        // Set up Tailwind dark mode
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-[#091A29] text-gray-800 dark:text-gray-200 antialiased">
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-nunito text-3xl font-bold text-gray-800 dark:text-white">NyRa<span class="text-gradient">Tech</span></a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-gradient transition-colors">About</a>
+                <a href="#services" class="text-gray-600 dark:text-gray-300 hover:text-gradient transition-colors">Services</a>
+                <a href="#projects" class="text-gray-600 dark:text-gray-300 hover:text-gradient transition-colors">Projects</a>
+                <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-gradient transition-colors">Contact</a>
+                <button id="theme-toggle" class="text-gray-600 dark:text-gray-300">
+                    <svg id="theme-toggle-dark-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-gray-800 dark:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/90 dark:bg-[#111111]/90 backdrop-blur-sm">
+             <a href="#about" class="block py-2 px-6 text-gray-600 dark:text-gray-300">About</a>
+             <a href="#services" class="block py-2 px-6 text-gray-600 dark:text-gray-300">Services</a>
+             <a href="#projects" class="block py-2 px-6 text-gray-600 dark:text-gray-300">Projects</a>
+             <a href="#contact" class="block py-2 px-6 text-gray-600 dark:text-gray-300">Contact</a>
+             <div class="p-4">
+                 <a href="#contact" class="block text-center w-full px-6 py-3 bg-gradient text-white dark:text-[#091A29] font-bold rounded-lg">Build with Us</a>
+             </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+            <div class="hero-bg">
+                <canvas id="hero-canvas"></canvas>
+            </div>
+            <div class="relative z-10 container mx-auto px-6" data-aos="fade-up">
+                <h1 class="font-nunito text-5xl md:text-7xl lg:text-8xl font-black uppercase text-gray-900 dark:text-white leading-tight">We Build Intelligence<br><span class="text-gradient">Beyond Limits.</span></h1>
+                <p class="mt-6 text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">NyRaTech engineers AI, Web, and Quantum systems for the next era of innovation.</p>
+                <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#services" class="px-8 py-3 bg-gradient text-white dark:text-[#091A29] font-bold rounded-lg transition-transform duration-300 hover:scale-105 shadow-lg">Explore Solutions</a>
+                    <a href="#contact" class="px-8 py-3 bg-transparent border-2 border-gradient text-gradient font-bold rounded-lg transition-all duration-300 hover-bg-gradient hover:text-white dark:hover:text-[#091A29] shadow-lg">Build with Us</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <!-- Left Column: Photo -->
+                    <div class="flex justify-center" data-aos="fade-right">
+                        <div class="relative p-2 rounded-2xl bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 transition-all duration-300 hover:border-gradient/50 dark:hover:border-gradient/50 hover:shadow-2xl hover:shadow-violet-500/20 dark:hover:shadow-violet-400/20 w-full max-w-sm">
+                            <img src="https://i.postimg.cc/bwJ8CQQ5/Whats-App-Image-2025-07-13-at-11-35-18-AM.jpg" alt="Bava, Founder of NyRaTech" class="w-full h-auto object-cover rounded-xl">
+                        </div>
+                    </div>
+                
+                    <!-- Right Column: Text and Details -->
+                    <div class="text-center lg:text-left" data-aos="fade-left" data-aos-delay="100">
+                        <h2 class="section-title font-nunito text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">The Mind Behind the Mission</h2>
+                        <p class="mt-6 text-lg text-gray-600 dark:text-gray-400">
+                            As the founder of NyRaTech, I specialize in bridging the gap between innovative ideas and real-world applications. My passion lies in full-stack development, where I leverage Python, FastAPI, and React to build intelligent, AI-powered solutions.
+                        </p>
+                        
+                        <!-- Key Info Data Panel -->
+                        <div class="mt-8 bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl p-6 text-left space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-gray-100 dark:bg-black p-3 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gradient" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg></div>
+                                <div>
+                                    <h5 class="text-gray-500 dark:text-gray-400 text-sm">Name</h5>
+                                    <p class="text-gray-900 dark:text-white font-semibold">Narasimha Kadavakollu</p>
+                                    <p class="text-gradient text-xs">Founder of NyRa Tech Solutions</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="bg-gray-100 dark:bg-black p-3 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gradient" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg></div>
+                                <div>
+                                    <h5 class="text-gray-500 dark:text-gray-400 text-sm">Focus</h5>
+                                    <p class="text-gray-900 dark:text-white font-semibold">AI Automation & Full-Stack Dev</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="bg-gray-100 dark:bg-black p-3 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gradient" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></div>
+                                <div>
+                                    <h5 class="text-gray-500 dark:text-gray-400 text-sm">Email</h5>
+                                    <a href="mailto:narasimhakadavakollu01@gmail.com" class="text-gray-900 dark:text-white font-semibold hover:text-gradient transition-colors">narasimhakadavakollu01@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="bg-gray-100 dark:bg-black p-3 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gradient" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg></div>
+                                <div>
+                                    <h5 class="text-gray-500 dark:text-gray-400 text-sm">Location</h5>
+                                    <p class="text-gray-900 dark:text-white font-semibold">Vijayawada, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Core Services Section -->
+        <section id="services" class="py-20 md:py-32 bg-gray-100 dark:bg-[#111111]/30">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="font-nunito text-4xl md:text-5xl font-bold text-gray-900 dark:text-white" data-aos="fade-up">Core Capabilities</h2>
+                    <p class="mt-4 text-gray-500 dark:text-gray-400 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">We transform complex challenges into elegant, high-performance solutions.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 p-8" data-aos="fade-up">
+                        <div class="text-5xl mb-4">🧠</div>
+                        <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white mb-2">AI/GPT App Dev</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Custom AI applications, intelligent agents, and GPT-powered systems that learn, adapt, and automate at scale.</p>
+                    </div>
+                     <!-- Service Cards 2-6 -->
+                     <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 p-8" data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-5xl mb-4">⚛️</div>
+                        <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white mb-2">Quantum Automation</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Leveraging quantum-inspired algorithms to solve optimization problems and automate complex, large-scale industrial workflows.</p>
+                    </div>
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 p-8" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-5xl mb-4">🌐</div>
+                        <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white mb-2">Web & Mobile Dev</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Blazing-fast, secure, and scalable web platforms and mobile apps using React, Next.js, and FastAPI.</p>
+                    </div>
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 p-8" data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-5xl mb-4">☁️</div>
+                        <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white mb-2">Cloud & DevOps</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Robust infrastructure on AWS, Google Cloud, and Firebase with CI/CD pipelines, Docker, and Kubernetes for seamless deployment.</p>
+                    </div>
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 p-8" data-aos="fade-up" data-aos-delay="400">
+                        <div class="text-5xl mb-4">🔒</div>
+                        <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white mb-2">Cybersecurity & AI Ethics</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Implementing cutting-edge security protocols and ethical AI frameworks to ensure your systems are safe, fair, and transparent.</p>
+                    </div>
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 p-8" data-aos="fade-up" data-aos-delay="500">
+                         <div class="text-5xl mb-4">💡</div>
+                        <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white mb-2">Innovation Labs</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Partner with us for R&D projects. We explore emerging tech to create proof-of-concepts and market-ready prototypes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Stack Section -->
+        <section id="tech-stack" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="font-nunito text-4xl md:text-5xl font-bold text-gray-900 dark:text-white" data-aos="fade-up">Tools We Use to Build the Future</h2>
+                </div>
+                <!-- Infinite Scroll Logos -->
+                <div data-aos="fade-up" class="group w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
+                    <div class="flex items-center justify-center md:justify-start [&_img]:max-w-none animate-scroll group-hover:[animation-play-state:paused]">
+                        <img src="https://cdn.simpleicons.org/react/111827" alt="React" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/react/F8F9FA" alt="React" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/python/111827" alt="Python" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/python/F8F9FA" alt="Python" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/mongodb/111827" alt="MongoDB" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/mongodb/F8F9FA" alt="MongoDB" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/openai/111827" alt="OpenAI" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/openai/F8F9FA" alt="OpenAI" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/tailwindcss/111827" alt="Tailwind CSS" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/tailwindcss/F8F9FA" alt="Tailwind CSS" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/docker/111827" alt="Docker" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/docker/F8F9FA" alt="Docker" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/firebase/111827" alt="Firebase" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/firebase/F8F9FA" alt="Firebase" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/nodedotjs/111827" alt="Node.js" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/nodedotjs/F8F9FA" alt="Node.js" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/vercel/111827" alt="Vercel" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/vercel/F8F9FA" alt="Vercel" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/fastapi/111827" alt="FastAPI" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/fastapi/F8F9FA" alt="FastAPI" class="h-12 mx-8 hidden dark:block">
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="flex items-center justify-center md:justify-start [&_img]:max-w-none animate-scroll group-hover:[animation-play-state:paused]" aria-hidden="true">
+                        <img src="https://cdn.simpleicons.org/react/111827" alt="React" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/react/F8F9FA" alt="React" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/python/111827" alt="Python" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/python/F8F9FA" alt="Python" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/mongodb/111827" alt="MongoDB" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/mongodb/F8F9FA" alt="MongoDB" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/openai/111827" alt="OpenAI" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/openai/F8F9FA" alt="OpenAI" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/tailwindcss/111827" alt="Tailwind CSS" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/tailwindcss/F8F9FA" alt="Tailwind CSS" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/docker/111827" alt="Docker" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/docker/F8F9FA" alt="Docker" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/firebase/111827" alt="Firebase" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/firebase/F8F9FA" alt="Firebase" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/nodedotjs/111827" alt="Node.js" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/nodedotjs/F8F9FA" alt="Node.js" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/vercel/111827" alt="Vercel" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/vercel/F8F9FA" alt="Vercel" class="h-12 mx-8 hidden dark:block">
+                        <img src="https://cdn.simpleicons.org/fastapi/111827" alt="FastAPI" class="h-12 mx-8 dark:hidden"><img src="https://cdn.simpleicons.org/fastapi/F8F9FA" alt="FastAPI" class="h-12 mx-8 hidden dark:block">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flagship Projects Section -->
+        <section id="projects" class="py-20 md:py-32 bg-gray-100 dark:bg-[#111111]/30">
+            <div class="container mx-auto px-6">
+                <div class="flex justify-between items-center mb-16">
+                    <div class="text-center md:text-left">
+                        <h2 class="font-nunito text-4xl md:text-5xl font-bold text-gray-900 dark:text-white" data-aos="fade-up">Flagship Projects</h2>
+                        <p class="mt-4 text-gray-500 dark:text-gray-400 max-w-2xl" data-aos="fade-up" data-aos-delay="100">Showcasing our commitment to world-changing innovation.</p>
+                    </div>
+                    <div class="hidden md:flex gap-4" data-aos="fade-up">
+                        <button id="scroll-left" class="bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700/50 rounded-full p-3 text-gray-800 dark:text-white hover-bg-gradient hover:text-white dark:hover:text-[#091A29] transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <button id="scroll-right" class="bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700/50 rounded-full p-3 text-gray-800 dark:text-white hover-bg-gradient hover:text-white dark:hover:text-[#091A29] transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="projects-container" class="w-full overflow-x-auto horizontal-scroll" data-aos="fade-up">
+                <div class="flex space-x-8 pb-8 px-6 w-max">
+                    <!-- Project Card 1 -->
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 flex-shrink-0 w-96">
+                        <img src="https://placehold.co/600x400/3B82F6/FFFFFF?text=Nexus+Support+AI" class="rounded-t-xl dark:hidden" alt="Nexus Support AI"><img src="https://placehold.co/600x400/60a5fa/091A29?text=Nexus+Support+AI" class="rounded-t-xl hidden dark:block" alt="Nexus Support AI">
+                        <div class="p-6">
+                            <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white">Nexus Support AI</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mt-2 h-20">An autonomous AI suite that resolves customer support tickets with natural language.</p>
+                            <div class="mt-4 flex gap-2">
+                                <span class="bg-gray-200 dark:bg-gray-700 text-xs font-semibold px-2 py-1 rounded-full">GPT-4</span>
+                                <span class="bg-gray-200 dark:bg-gray-700 text-xs font-semibold px-2 py-1 rounded-full">Automation</span>
+                            </div>
+                            <div class="mt-6 flex gap-4">
+                                <a href="#" class="px-4 py-2 bg-gradient text-white dark:text-[#091A29] font-bold rounded-lg transition-transform duration-300 hover:scale-105 shadow-lg text-sm">Live Demo</a>
+                                <a href="#" class="px-4 py-2 bg-transparent border-2 border-gradient text-gradient font-bold rounded-lg transition-all duration-300 hover-bg-gradient hover:text-white dark:hover:text-[#091A29] shadow-lg text-sm">Source Code</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 2 -->
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 flex-shrink-0 w-96">
+                        <img src="https://placehold.co/600x400/3B82F6/FFFFFF?text=FinanceFlow+Pro" class="rounded-t-xl dark:hidden" alt="FinanceFlow Pro"><img src="https://placehold.co/600x400/60a5fa/091A29?text=FinanceFlow+Pro" class="rounded-t-xl hidden dark:block" alt="FinanceFlow Pro">
+                        <div class="p-6">
+                            <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white">FinanceFlow Pro</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mt-2 h-20">AI-powered platform for financial forecasting and automated expense management for enterprises.</p>
+                            <div class="mt-4 flex gap-2">
+                                <span class="bg-gray-200 dark:bg-gray-700 text-xs font-semibold px-2 py-1 rounded-full">FinTech</span>
+                                <span class="bg-gray-200 dark:bg-gray-700 text-xs font-semibold px-2 py-1 rounded-full">AI</span>
+                            </div>
+                            <div class="mt-6 flex gap-4">
+                                <a href="#" class="px-4 py-2 bg-gradient text-white dark:text-[#091A29] font-bold rounded-lg transition-transform duration-300 hover:scale-105 shadow-lg text-sm">Live Demo</a>
+                                <a href="#" class="px-4 py-2 bg-transparent border-2 border-gradient text-gradient font-bold rounded-lg transition-all duration-300 hover-bg-gradient hover:text-white dark:hover:text-[#091A29] shadow-lg text-sm">Source Code</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 3 -->
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 flex-shrink-0 w-96">
+                        <img src="https://placehold.co/600x400/3B82F6/FFFFFF?text=QuantumFolio+AI" class="rounded-t-xl dark:hidden" alt="QuantumFolio AI"><img src="https://placehold.co/600x400/60a5fa/091A29?text=QuantumFolio+AI" class="rounded-t-xl hidden dark:block" alt="QuantumFolio AI">
+                        <div class="p-6">
+                            <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white">QuantumFolio AI</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mt-2 h-20">A GPT-powered portfolio builder that generates stunning websites from a simple text prompt.</p>
+                            <div class="mt-4 flex gap-2">
+                                <span class="bg-gray-200 dark:bg-gray-700 text-xs font-semibold px-2 py-1 rounded-full">Web Dev</span>
+                                <span class="bg-gray-200 dark:bg-gray-700 text-xs font-semibold px-2 py-1 rounded-full">Generative AI</span>
+                            </div>
+                            <div class="mt-6 flex gap-4">
+                                <a href="#" class="px-4 py-2 bg-gradient text-white dark:text-[#091A29] font-bold rounded-lg transition-transform duration-300 hover:scale-105 shadow-lg text-sm">Live Demo</a>
+                                <a href="#" class="px-4 py-2 bg-transparent border-2 border-gradient text-gradient font-bold rounded-lg transition-all duration-300 hover-bg-gradient hover:text-white dark:hover:text-[#091A29] shadow-lg text-sm">Source Code</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 4 -->
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 hover:border-gradient/50 dark:hover:border-gradient/50 flex-shrink-0 w-96">
+                        <img src="https://placehold.co/600x400/3B82F6/FFFFFF?text=SynthVerse+Engine" class="rounded-t-xl dark:hidden" alt="SynthVerse Engine"><img src="https://placehold.co/600x400/60a5fa/091A29?text=SynthVerse+Engine" class="rounded-t-xl hidden dark:block" alt="SynthVerse Engine">
+                        <div class="p-6">
+                            <h3 class="font-nunito text-2xl font-bold text-gray-900 dark:text-white">SynthVerse Engine</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mt-2 h-20">A platform for creating synthetic data and virtual environments for robust AI model training.</p>
+                            <div class="mt-4 flex gap-2">
+                                <span class="bg-gray-200 dark:bg-gray-700 text-xs font-semibold px-2 py-1 rounded-full">3D</span>
+                                <span class="bg-gray-200 dark:bg-gray-700 text-xs font-semibold px-2 py-1 rounded-full">Simulation</span>
+                            </div>
+                            <div class="mt-6 flex gap-4">
+                                <a href="#" class="px-4 py-2 bg-gradient text-white dark:text-[#091A29] font-bold rounded-lg transition-transform duration-300 hover:scale-105 shadow-lg text-sm">Live Demo</a>
+                                <a href="#" class="px-4 py-2 bg-transparent border-2 border-gradient text-gradient font-bold rounded-lg transition-all duration-300 hover-bg-gradient hover:text-white dark:hover:text-[#091A29] shadow-lg text-sm">Source Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="font-nunito text-4xl md:text-5xl font-bold text-gray-900 dark:text-white" data-aos="fade-up">Trusted by Industry Leaders</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl p-8" data-aos="fade-up">
+                        <p class="text-gray-600 dark:text-gray-300">"NyRaTech's approach to AI integration is revolutionary. They delivered a system that was 10x more efficient than our previous solution."</p>
+                        <div class="mt-6">
+                            <p class="font-bold text-gray-900 dark:text-white">......</p>
+                            <p class="text-sm text-gradient">Quantum Dynamics</p>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl p-8" data-aos="fade-up" data-aos-delay="100">
+                        <p class="text-gray-600 dark:text-gray-300">"The speed and quality of their full-stack development team is unmatched. They built and deployed our entire platform in record time."</p>
+                        <div class="mt-6">
+                            <p class="font-bold text-gray-900 dark:text-white">......</p>
+                            <p class="text-sm text-gradient">InnovateX</p>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-xl shadow-xl p-8" data-aos="fade-up" data-aos-delay="200">
+                        <p class="text-gray-600 dark:text-gray-300">"Working with NyRaTech felt like having a true technology partner, not just a vendor. Their strategic insights were invaluable."</p>
+                        <div class="mt-6">
+                            <p class="font-bold text-gray-900 dark:text-white">......</p>
+                            <p class="text-sm text-gradient">BioGen Futures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Resume Section -->
+        <section id="resume" class="py-20 md:py-32 bg-gray-100 dark:bg-[#111111]/30">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="font-nunito text-4xl md:text-5xl font-bold text-gray-900 dark:text-white" data-aos="fade-up">My Resume</h2>
+                <p class="mt-4 text-gray-500 dark:text-gray-400 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                    Explore my skills, experience, and project history in detail. Download my resume to see how I can bring value to your team.
+                </p>
+                <div class="mt-8" data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient text-white dark:text-[#091A29] font-bold rounded-lg transition-transform duration-300 hover:scale-105 shadow-lg" id="download-resume">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        Download Resume
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="font-nunito text-4xl md:text-5xl font-bold text-gray-900 dark:text-white" data-aos="fade-up">Let's Build the Future Together</h2>
+                    <p class="mt-4 text-gray-500 dark:text-gray-400 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">Have a groundbreaking idea? Need a technology partner to bring it to life? We're ready to listen.</p>
+                </div>
+                <div class="max-w-4xl mx-auto">
+                    <form id="contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-6" data-aos="fade-up">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">Your Name</label>
+                            <input type="text" id="name" name="name" required class="w-full bg-gray-100 dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-gradient dark:focus:ring-gradient">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">Your Email</label>
+                            <input type="email" id="email" name="email" required class="w-full bg-gray-100 dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-gradient dark:focus:ring-gradient">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="message" class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">Your Message</label>
+                            <textarea id="message" name="message" rows="6" required class="w-full bg-gray-100 dark:bg-[#111111]/50 border border-gray-200 dark:border-gray-700/50 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-gradient dark:focus:ring-gradient"></textarea>
+                        </div>
+                        <div class="md:col-span-2 text-center">
+                            <button type="submit" class="px-8 py-3 bg-gradient text-white dark:text-[#091A29] font-bold rounded-lg transition-transform duration-300 hover:scale-105 shadow-lg">Send Inquiry</button>
+                        </div>
+                    </form>
+                    <div id="form-status" class="mt-6 text-center"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-[#111111]/50">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-center md:text-left">
+                    <a href="#" class="font-nunito text-2xl font-bold text-gray-800 dark:text-white">NyRa<span class="text-gradient">Tech</span></a>
+                    <p class="text-gray-500 dark:text-gray-400 mt-2">&copy; 2025 NyRaTech. All rights reserved. Vijayawada, India.</p>
+                </div>
+                <div class="flex mt-6 md:mt-0 space-x-6">
+                    <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gradient"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg></a>
+                    <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gradient"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                    <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gradient"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.297 1.634 4.208 3.803 4.649-.6.164-1.24.2-1.874.145.594 1.844 2.319 3.187 4.35 3.224-1.623 1.274-3.666 2.028-5.88 1.733 2.109 1.354 4.608 2.15 7.29 2.15 9.12 0 14.02-7.72 13.58-14.54l.002-.002z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50,
+        });
+
+        // --- THEME SWITCHER LOGIC ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+        const htmlEl = document.documentElement;
+
+        // Check for saved theme in localStorage or use system preference
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            htmlEl.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+            
+            // Save the user's preference
+            if (htmlEl.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+            // Re-initialize the canvas animation with the new theme
+            init();
+        });
+
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-white/80', 'dark:bg-[#111111]/80', 'backdrop-blur-sm', 'shadow-lg');
+            } else {
+                header.classList.remove('bg-white/80', 'dark:bg-[#111111]/80', 'backdrop-blur-sm', 'shadow-lg');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Contact Form Handling
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            formStatus.innerHTML = `<p class="text-gradient">Thank you, ${name}! Your message has been sent. We'll be in touch shortly.</p>`;
+            contactForm.reset();
+            setTimeout(() => { formStatus.innerHTML = ''; }, 5000);
+        });
+        
+        // Mockups
+        document.getElementById('download-resume').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert("The resume is currently available upon request. Please use the contact form.");
+        });
+
+        // --- Project Carousel Buttons ---
+        const projectsContainer = document.getElementById('projects-container');
+        const scrollLeftBtn = document.getElementById('scroll-left');
+        const scrollRightBtn = document.getElementById('scroll-right');
+
+        if (projectsContainer && scrollLeftBtn && scrollRightBtn) {
+            const scrollAmount = 416; // Card width + gap
+            scrollLeftBtn.addEventListener('click', () => projectsContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
+            scrollRightBtn.addEventListener('click', () => projectsContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
+        }
+
+        // --- THEMED HERO CANVAS ANIMATION ---
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles;
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            const isDark = document.documentElement.classList.contains('dark');
+            const particleCount = isDark ? 150 : 100;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle(isDark));
+            }
+        }
+
+        class Particle {
+            constructor(isDark) {
+                this.isDark = isDark;
+                if (this.isDark) { // Space stars
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.radius = Math.random() * 1.5;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.color = `rgba(255, 255, 255, ${Math.random()})`;
+                } else { // Sun and wind
+                    this.x = -10;
+                    this.y = Math.random() * height;
+                    this.radius = Math.random() * 2 + 1;
+                    this.speedX = Math.random() * 2 + 1;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.color = `rgba(255, 223, 186, ${Math.random() * 0.5 + 0.5})`;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.isDark) {
+                    if (this.x < 0 || this.x > width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > height) this.speedY *= -1;
+                } else {
+                    if (this.x > width) {
+                        this.x = -10;
+                        this.y = Math.random() * height;
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+    </script>
+   
+
+
+
+</body>
+</html>
+
